@@ -138,3 +138,47 @@ The p-value was less than 0.05. We reject the null hypothesis showing there is a
 **Hypothesis Testing Market Fish Versus Wild Fish Conclusion**
 
 The fish captured for use in markets is statistically different from the fish found in the wild. The consequence of this is that the work done following this hypothesis testing such as (Linear Regression and Prediction Pipeline) will not have a use case in the population of fish as a whole but only for fish found in fish markets similar to where Aung Pyae's fish market data was collected.
+
+---
+
+# Laboratory Work 1 — Exploratory Data Analysis
+
+В рамках лабораторной работы №1 проведён исследовательский анализ набора данных Fish Market.
+
+## Выполненные задачи
+
+- Изучена структура набора данных.
+- Проверены пропуски, дубликаты и подозрительные значения.
+- Выполнен поиск выбросов методами IQR и MAD.
+- Построены 8 графиков.
+- Проверены гипотезы о связи массы рыбы с её размерами.
+- Исследована мультиколлинеарность признаков.
+- Данные разделены на обучающую, валидационную и тестовую выборки.
+
+## Основные результаты
+
+- 159 наблюдений и 7 исходных признаков.
+- Пропущенных значений: 0.
+- Полных дубликатов: 0.
+- Обнаружена подозрительная запись с нулевой массой.
+- Корреляция Weight и Volume_proxy: 0.9324.
+- Корреляция Length1 и Length2: 0.9995.
+
+## Структура лабораторной работы
+
+| Файл или каталог | Содержание |
+|---|---|
+| `notebooks/01-eda.ipynb` | Исследовательский анализ |
+| `src/data-checks.py` | Проверка качества данных |
+| `reports/lab01-report.md` | Полный отчёт |
+| `reports/figures/` | Графики |
+
+## Разбиение данных
+
+| Выборка | Количество строк |
+|---|---:|
+| Train | 95 |
+| Validation | 32 |
+| Test | 32 |
+
+Использована стратификация по виду рыбы (`Species`).
