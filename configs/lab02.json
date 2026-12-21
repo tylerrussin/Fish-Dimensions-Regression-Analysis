@@ -1,0 +1,13 @@
+﻿{
+    "dataset_path": "assets/data/Fish.csv",
+    "target": "Weight",
+    "random_state": 42,
+    "test_size": 0.2,
+    "stratify_column": "Species",
+    "cv_folds": 5,
+    "scoring": [
+        "neg_mean_squared_error",
+        "neg_mean_absolute_error",
+        "r2"
+    ]
+}

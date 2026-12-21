@@ -104,3 +104,7 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Local experiment data
+mlruns/
+requirements-from-lock.txt
