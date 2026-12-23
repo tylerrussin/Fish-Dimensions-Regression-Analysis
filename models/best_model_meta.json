@@ -1,0 +1,44 @@
+{
+  "run_name": "E4-ridge-volume",
+  "run_id": "63d704829f89400896beffcff63e74e3",
+  "model_class": "Ridge+V_proxy",
+  "best_params": {
+    "model__alpha": 0.01
+  },
+  "uses_volume": true,
+  "num_cols": [
+    "Length1",
+    "Length2",
+    "Length3",
+    "Height",
+    "Width",
+    "V_proxy"
+  ],
+  "cv_mse_mean": 4357.974047261936,
+  "cv_mse_std": 2742.2486508778625,
+  "cv_mae_mean": 41.617044495832666,
+  "cv_mae_std": 7.175437507984865,
+  "cv_r2_mean": 0.9611883141626144,
+  "cv_r2_std": 0.013270955728552148,
+  "test_mse": 5635.543623175362,
+  "test_mae": 49.30530423019414,
+  "test_r2": 0.9700990563738227,
+  "elapsed_sec": 0.3827,
+  "cat_cols": [
+    "Species"
+  ],
+  "git_commit": "1f65547",
+  "data_sha256": "8dada2c9e9af",
+  "env": {
+    "python": "3.14.4",
+    "os": "Windows-11-10.0.26300-SP0",
+    "sklearn": "1.10.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "mlflow": "3.19.0"
+  },
+  "n_train": 127,
+  "n_test": 32,
+  "data_rows": 159,
+  "zero_weight_rows": 1
+}
