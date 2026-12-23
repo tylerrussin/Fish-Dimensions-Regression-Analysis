@@ -138,3 +138,35 @@ The p-value was less than 0.05. We reject the null hypothesis showing there is a
 **Hypothesis Testing Market Fish Versus Wild Fish Conclusion**
 
 The fish captured for use in markets is statistically different from the fish found in the wild. The consequence of this is that the work done following this hypothesis testing such as (Linear Regression and Prediction Pipeline) will not have a use case in the population of fish as a whole but only for fish found in fish markets similar to where Aung Pyae's fish market data was collected.
+
+---
+
+## Лабораторная работа №2: FishGrow (регрессия и MLflow)
+
+### Структура добавленных файлов
+- `configs/config.yaml` — параметры разбиения, признаки, сетки гиперпараметров и настройки MLflow.
+- `src/common.py` — загрузка данных, `V_proxy`, `ColumnTransformer`, расчёт метрик.
+- `src/train.py` — обучение экспериментов E0–E4, кросс-валидация, логирование в MLflow и сохранение лучшей модели.
+- `src/evaluate.py` — графики остатков/прогнозов, разбор крупнейших ошибок, MAE по видам и диапазонам массы.
+- `tests/test_lab02.py` — 5 быстрых проверок (`pytest`).
+- `models/model-card.md` — паспорт лучшей модели (`E4-ridge-volume`).
+- `reports/lab02-report.md` и `reports/figures/` — итоговый отчёт и графики.
+- `runs/experiments_summary.csv`, `runs/mlflow_runs_export.csv`, `runs/coefficients.csv`, `runs/split_indices.json` — сохранённые метрики и разбиение.
+
+### Воспроизведение (Windows PowerShell)
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install pandas numpy scikit-learn matplotlib pyyaml joblib mlflow pytest
+.\.venv\Scripts\python.exe -m src.train
+.\.venv\Scripts\python.exe -m src.evaluate
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+### Просмотр локального MLflow UI
+```powershell
+.\.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///runs/mlflow.db
+```
+После запуска открыть `http://127.0.0.1:5000` (остановка: `Ctrl + C`).
+
+### Ключевой результат
+Лучшая модель по CV MSE: **`E4-ridge-volume`** (`Ridge(alpha=0.01)` + `V_proxy = Length3 * Height * Width`), `Test MSE = 5635.544`, `Test MAE = 49.305 г`, `Test R² = 0.9701`. Все 5 автотестов пройдены.
