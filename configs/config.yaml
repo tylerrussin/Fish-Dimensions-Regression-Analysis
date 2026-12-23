@@ -1,0 +1,22 @@
+﻿data_path: "assets/data/Fish.csv"
+target_col: "Weight"
+categorical_cols:
+  - "Species"
+numeric_cols:
+  - "Length1"
+  - "Length2"
+  - "Length3"
+  - "Height"
+  - "Width"
+volume_col: "V_proxy"
+split:
+  test_size: 0.2
+  random_state: 42
+  cv_splits: 5
+mlflow:
+  tracking_uri: "sqlite:///runs/mlflow.db"
+  experiment_name: "FishGrow-Lab02"
+grids:
+  ridge_alphas: [0.01, 0.1, 1.0, 10.0, 50.0, 100.0]
+  rf_n_estimators: [100, 200]
+  rf_max_depth: [6, 10, null]
