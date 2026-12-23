@@ -104,3 +104,7 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+.venv/
+runs/mlflow.db
+runs/mlartifacts/
+mlruns/
