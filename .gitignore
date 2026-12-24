@@ -105,3 +105,9 @@ venv.bak/
 # mypy
 .mypy_cache/
 requirements-from-lock.txt
+
+# Local environments and transient test / notebook artifacts
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+reports/*.html

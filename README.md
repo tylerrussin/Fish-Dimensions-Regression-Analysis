@@ -139,46 +139,53 @@ The p-value was less than 0.05. We reject the null hypothesis showing there is a
 
 The fish captured for use in markets is statistically different from the fish found in the wild. The consequence of this is that the work done following this hypothesis testing such as (Linear Regression and Prediction Pipeline) will not have a use case in the population of fish as a whole but only for fish found in fish markets similar to where Aung Pyae's fish market data was collected.
 
+
 ---
 
-# Laboratory Work 1 — Exploratory Data Analysis
+# Лабораторная работа № 1 — исследовательский анализ FishGrow
 
-В рамках лабораторной работы №1 проведён исследовательский анализ набора данных Fish Market.
+Дисциплина «Введение в искусственный интеллект». Исходная версия: [1f65547b](https://github.com/zakhar41k/Fish-Dimensions-Regression-Analysis/tree/1f65547b63c3043e2dcfff0c6435afa993331d4e) (ветка master). CSV: `assets/data/Fish.csv`. Исходное приложение сохранено без изменений.
 
-## Выполненные задачи
+## Запуск
 
-- Изучена структура набора данных.
-- Проверены пропуски, дубликаты и подозрительные значения.
-- Выполнен поиск выбросов методами IQR и MAD.
-- Построены 8 графиков.
-- Проверены гипотезы о связи массы рыбы с её размерами.
-- Исследована мультиколлинеарность признаков.
-- Данные разделены на обучающую, валидационную и тестовую выборки.
+Выполните из корня проекта:
 
-## Основные результаты
+```bash
+git clone https://github.com/zakhar41k/Fish-Dimensions-Regression-Analysis.git
+cd Fish-Dimensions-Regression-Analysis
+git switch lab/01-eda
+```
 
-- 159 наблюдений и 7 исходных признаков.
-- Пропущенных значений: 0.
-- Полных дубликатов: 0.
-- Обнаружена подозрительная запись с нулевой массой.
-- Корреляция Weight и Volume_proxy: 0.9324.
-- Корреляция Length1 и Length2: 0.9995.
+Исходный lock-файл рассчитан на Python 3.7. Для воспроизведения исторического окружения с установленным Python 3.7 и pipenv: `pipenv sync`, затем `pipenv run python run.py`. В современном Python 3.12 использованы совместимые версии, указанные в `requirements-lab01.txt`:
 
-## Структура лабораторной работы
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -r requirements-lab01.txt
+python run.py
+# Открыть http://127.0.0.1:8050/ и /predictions; остановить Ctrl+C
+```
 
-| Файл или каталог | Содержание |
-|---|---|
-| `notebooks/01-eda.ipynb` | Исследовательский анализ |
-| `src/data-checks.py` | Проверка качества данных |
-| `reports/lab01-report.md` | Полный отчёт |
-| `reports/figures/` | Графики |
+Для собственного анализа (из корня, после установки зависимостей):
 
-## Разбиение данных
+```bash
+python src/data_checks.py
+python -m unittest discover -s tests -v
+python -m pip install notebook
+jupyter notebook notebooks/01-eda.ipynb
+```
 
-| Выборка | Количество строк |
-|---|---:|
-| Train | 95 |
-| Validation | 32 |
-| Test | 32 |
+В Jupyter выполнить **Restart Kernel and Run All Cells**. CSV не изменяется. PNG сохраняются в `reports/figures/`. Для запуска headless: `jupyter execute notebooks/01-eda.ipynb` (команда из nbclient).
+Подробнее о проверке исходного приложения и ограничениях среды — в отчёте.
 
-Использована стратификация по виду рыбы (`Species`).
+## Результаты и материалы
+
+- 159 строк, 7 полей. Групповое стратифицированное разбиение 95/32/32, seed=42, без пересечения групп. Статистики и 9 графиков рассчитаны исключительно на train.
+- На train: нет пропусков и полных дубликатов, строка 40 с нулевой массой, четыре строки с флагами IQR/MAD, высокая корреляция длин.
+- Две гипотезы: связь приблизительного объёма с массой и длины с массой внутри видов.
+- `notebooks/01-eda.ipynb` — собственный воспроизводимый анализ.
+- `src/data_checks.py` — функции проверок, разбиения и поиска аномалий.
+- `tests/test_data_checks.py` — тесты схемы, масштаба, разбиения и MAD.
+- [Отчёт](reports/lab01-report.md), [графики](reports/figures/).
+
+Группировка по близким геометрическим измерениям (относительное отличие не более 1% по всем пяти величинам, один вид) предотвращает перенос почти одинаковых записей между выборками. Ранее проведённая лабораторная №2 использовала другой split: результаты прежнего эксперимента не изменяются. Полный датасет уже был изучен исходным автором и предыдущей редакцией EDA; для действительно независимой оценки требуется новый набор данных.
