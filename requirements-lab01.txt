@@ -1,0 +1,17 @@
+# Проверено в Python 3.12.16; исходные Pipfile/Pipfile.lock сохранены.
+dash==2.18.2
+dash-bootstrap-components==1.7.1
+Flask==3.0.3
+Werkzeug==3.0.6
+plotly==7.3.0
+statsmodels==0.14.4
+gunicorn==23.0.0
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.8.0
+matplotlib==3.10.8
+seaborn==0.13.2
+ipykernel==6.29.5
+nbformat==5.10.4
+nbclient==0.10.2
